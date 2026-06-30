@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Demi AI — YouTube Campaign Brief</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+  :root{
+    --paper: #faf8f3;
+    --paper-raised: #ffffff;
+    --ink: #1c1b1f;
+    --ink-soft: #4a4850;
+    --ink-faint: #8a8790;
+    --rule: #e3ded2;
+    --accent: #4b3df0;
+    --accent-soft: #efedfd;
+    --accent-line: #d6d1fa;
+    --good: #1f7a52;
+    --bad: #b3401f;
+  }
+
+  *{ box-sizing: border-box; }
+
+  body{
+    margin:0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Source Serif 4', Georgia, serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .doc{
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 56px 28px 100px;
+  }
+
+  /* ---- Masthead (no cover, just a compact header) ---- */
+  .masthead{
+    display:flex;
+    align-items:baseline;
+    justify-content: space-between;
+    border-bottom: 2px solid var(--ink);
+    padding-bottom: 14px;
+    margin-bottom: 6px;
+    font-family: 'Space Grotesk', sans-serif;
+  }
+  .masthead-brand{
+    font-weight: 700;
+    font-size: 15px;
+    letter-spacing: 0.02em;
+  }
+  .masthead-brand span{ color: var(--accent); }
+  .masthead-meta{
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+  }
+
+  h1.title{
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: 38px;
+    letter-spacing: -0.01em;
+    line-height: 1.1;
+    margin: 28px 0 10px;
+  }
+  .subtitle{
+    font-size: 17px;
+    color: var(--ink-soft);
+    max-width: 56ch;
+    margin: 0 0 30px;
+  }
+
+  /* ---- Spec strip ---- */
+  .specs{
+    display:grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: var(--rule);
+    border: 1px solid var(--rule);
+    margin-bottom: 48px;
+    font-family: 'Space Grotesk', sans-serif;
+  }
+  .spec{
+    background: var(--paper-raised);
+    padding: 14px 16px;
+  }
+  .spec-label{
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin-bottom: 6px;
+  }
+  .spec-value{
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  /* ---- Section system ---- */
+  section{
+    margin-bottom: 46px;
+  }
+  .eyebrow{
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 8px;
+    display:flex;
+    align-items:center;
+    gap:8px;
+  }
+  .eyebrow::before{
+    content:"";
+    width: 16px;
+    height: 1px;
+    background: var(--accent);
+    display:inline-block;
+  }
+  h2{
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 600;
+    font-size: 23px;
+    letter-spacing: -0.005em;
+    margin: 0 0 14px;
+    color: var(--ink);
+  }
+  section > p{
+    font-size: 16.5px;
+    color: var(--ink-soft);
+    margin: 0 0 14px;
+  }
+
+  ul.points{
+    list-style:none;
+    margin: 16px 0 0;
+    padding: 0;
+    display:grid;
+    gap: 9px;
+  }
+  ul.points li{
+    position:relative;
+    padding-left: 20px;
+    font-size: 15.5px;
+    color: var(--ink-soft);
+  }
+  ul.points li::before{
+    content:"";
+    position:absolute;
+    left:0;
+    top: 9px;
+    width: 6px;
+    height: 6px;
+    background: var(--accent);
+  }
+  ul.points li strong{ color: var(--ink); }
+
+  .quote-line{
+    font-style: italic;
+    color: var(--ink);
+    border-left: 2px solid var(--accent);
+    padding: 4px 0 4px 18px;
+    margin: 18px 0;
+    font-size: 16.5px;
+  }
+
+  /* ---- Comparison table ---- */
+  .compare{
+    display:grid;
+    grid-template-columns: 1fr 1fr;
+    border: 1px solid var(--rule);
+    margin-top: 18px;
+  }
+  .compare-col{
+    padding: 20px 22px;
+  }
+  .compare-col + .compare-col{
+    border-left: 1px solid var(--rule);
+  }
+  .compare-head{
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 600;
+    font-size: 14px;
+    margin-bottom: 10px;
+  }
+  .compare-col p{
+    font-size: 14.5px;
+    color: var(--ink-soft);
+    margin:0;
+  }
+
+  /* ---- Hooks list ---- */
+  .hooks{
+    display:grid;
+    gap: 10px;
+    margin-top: 16px;
+  }
+  .hook{
+    background: var(--paper-raised);
+    border: 1px solid var(--rule);
+    border-left: 3px solid var(--accent);
+    padding: 13px 16px;
+    font-size: 15px;
+    color: var(--ink);
+  }
+  .hook-n{
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 10px;
+    color: var(--accent);
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    display:block;
+    margin-bottom: 4px;
+  }
+
+  /* ---- Timeline (signature element) ---- */
+  .timeline{
+    margin-top: 20px;
+  }
+  .timeline-bar{
+    display:flex;
+    width:100%;
+    height: 10px;
+    border: 1px solid var(--ink);
+    overflow:hidden;
+    margin-bottom: 18px;
+  }
+  .tl-seg{ height:100%; }
+  .tl-rows{
+    display:grid;
+    gap: 0;
+    border-top: 1px solid var(--rule);
+  }
+  .tl-row{
+    display:grid;
+    grid-template-columns: 96px 14px 1fr;
+    align-items:center;
+    padding: 11px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .tl-time{
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ink-faint);
+  }
+  .tl-dot{
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+  }
+  .tl-label{
+    font-size: 15px;
+    color: var(--ink);
+  }
+
+  /* ---- Guardrails ---- */
+  .guardrails{
+    display:grid;
+    gap: 9px;
+    margin-top: 16px;
+  }
+  .avoid{
+    display:flex;
+    gap: 10px;
+    align-items:flex-start;
+    font-size: 15px;
+    color: var(--ink-soft);
+    background: #fbf3ef;
+    border: 1px solid #ecdcd2;
+    padding: 11px 14px;
+  }
+  .avoid-x{
+    color: var(--bad);
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    flex-shrink:0;
+  }
+
+  /* ---- Deliverables checklist ---- */
+  .checklist{
+    list-style:none;
+    margin: 16px 0 0;
+    padding: 0;
+    display:grid;
+    gap: 8px;
+  }
+  .checklist li{
+    display:flex;
+    gap: 10px;
+    align-items:flex-start;
+    font-size: 15.5px;
+    color: var(--ink-soft);
+  }
+  .check{
+    flex-shrink:0;
+    width: 16px;
+    height: 16px;
+    border: 1.5px solid var(--good);
+    margin-top: 2px;
+    position:relative;
+  }
+  .check::after{
+    content:"";
+    position:absolute;
+    left: 3px;
+    top: -1px;
+    width: 4px;
+    height: 8px;
+    border-right: 1.5px solid var(--good);
+    border-bottom: 1.5px solid var(--good);
+    transform: rotate(45deg);
+  }
+
+  .cta-block{
+    background: var(--accent-soft);
+    border: 1px solid var(--accent-line);
+    padding: 22px 24px;
+    margin-top: 16px;
+  }
+  .cta-label{
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+  .cta-text{
+    font-size: 16px;
+    color: var(--ink);
+    margin: 0 0 14px;
+  }
+  .cta-text:last-child{ margin-bottom:0; }
+
+  .positioning-quote{
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 19px;
+    font-weight: 500;
+    line-height: 1.5;
+    color: var(--ink);
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+    padding: 24px 0;
+    margin-top: 16px;
+  }
+  .positioning-quote span{ color: var(--accent); }
+
+  footer{
+    margin-top: 60px;
+    padding-top: 18px;
+    border-top: 1px solid var(--rule);
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 11px;
+    color: var(--ink-faint);
+    letter-spacing: 0.04em;
+    display:flex;
+    justify-content: space-between;
+  }
+
+  @media (max-width: 600px){
+    .specs{ grid-template-columns: repeat(2,1fr); }
+    .compare{ grid-template-columns: 1fr; }
+    .compare-col + .compare-col{ border-left:none; border-top:1px solid var(--rule); }
+    h1.title{ font-size: 29px; }
+    .tl-row{ grid-template-columns: 76px 12px 1fr; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+<div class="doc">
+
+  <div class="masthead">
+    <div class="masthead-brand">DEMI <span>AI</span></div>
+    <div class="masthead-meta">Campaign Brief · June 30, 2026</div>
+  </div>
+
+  <h1 class="title">YouTube Campaign Brief</h1>
+  <p class="subtitle">A creator-ready brief for a Demi AI review video — features, real workflows, and a fair comparison against Claude Tag.</p>
+
+  <div class="specs">
+    <div class="spec">
+      <div class="spec-label">Format</div>
+      <div class="spec-value">YouTube review</div>
+    </div>
+    <div class="spec">
+      <div class="spec-label">Length</div>
+      <div class="spec-value">6–10 minutes</div>
+    </div>
+    <div class="spec">
+      <div class="spec-label">Angle</div>
+      <div class="spec-value">Hands-on review</div>
+    </div>
+    <div class="spec">
+      <div class="spec-label">Demos</div>
+      <div class="spec-value">At least 3</div>
+    </div>
+  </div>
+
+  <section>
+    <div class="eyebrow">Objective</div>
+    <h2>Campaign objective</h2>
+    <p>Create an engaging YouTube review that introduces Demi AI to viewers interested in AI tools, productivity, startups, automation, and workplace efficiency. Explain what Demi does, show its most useful features, and position it as an AI assistant that helps people get real work done across Slack and connected tools — not just another chatbot. The video should feel practical, credible, and demo-led, not like a generic sponsored ad.</p>
+    <ul class="points">
+      <li>Introduce Demi within the first 60 seconds</li>
+      <li>Show real workflows and practical use cases</li>
+      <li>Position Demi as an AI assistant for execution across work tools</li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="eyebrow">Positioning</div>
+    <h2>Core positioning</h2>
+    <p>Demi is an AI assistant that lives inside Slack and helps people execute real work across their tools. Unlike regular AI chatbots where users have to copy-paste context manually, Demi works with connected apps and workspace context to summarize conversations, draft emails, manage follow-ups, check calendars, create workflows, and surface relevant work information.</p>
+    <ul class="points">
+      <li>Works inside Slack, where teams already collaborate</li>
+      <li>Connects with tools like Gmail, Google Calendar, Google Drive, Slack, and more</li>
+      <li>Focuses on helping users <strong>take action</strong>, not just answer questions</li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="eyebrow">Audience &amp; Angle</div>
+    <h2>Target audience and suggested angle</h2>
+    <p>Frame the video as: "I tested Demi AI, an AI assistant that works inside Slack and connects to your work tools. Here's what it can actually do." Speak to startup founders, operators, product teams, sales and marketing teams, agencies, creator managers, busy professionals, AI productivity enthusiasts, and Slack-heavy teams.</p>
+    <ul class="points">
+      <li>Tone: credible, practical, hands-on</li>
+      <li>Best audience: founders, operators, sales, marketing, agencies, creators, and Slack teams</li>
+      <li>Avoid making the video feel like a scripted ad</li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="eyebrow">Topic 01</div>
+    <h2>What is Demi AI?</h2>
+    <p>Explain Demi in simple terms: it's an AI assistant for work, it lives inside Slack, it acts as a personal and workspace assistant, it connects with the tools teams already use, and it helps with execution rather than only answering questions.</p>
+    <div class="quote-line">"Most AI tools help you think or write. Demi helps you take action inside the tools your team already uses."</div>
+    <ul class="points">
+      <li>Demi is an AI assistant for work</li>
+      <li>It lives inside Slack</li>
+      <li>It helps with both personal and team tasks</li>
+      <li>It connects to work tools and uses approved context</li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="eyebrow">Topic 02</div>
+    <h2>Why Demi is different from a normal chatbot</h2>
+    <p>Demi isn't just a place to ask questions — it's designed to help users complete tasks using real work context. Normal chatbots often work in a separate tab, require manual copy-pasting, and mostly provide answers. Demi works inside Slack, can use approved connected context, helps execute tasks, and supports recurring workflows.</p>
+    <div class="compare">
+      <div class="compare-col">
+        <div class="compare-head">Normal chatbot</div>
+        <p>Separate tab. Manual context. Mostly answers.</p>
+      </div>
+      <div class="compare-col">
+        <div class="compare-head">Demi</div>
+        <p>Inside Slack. Connected context. Task execution. Recurring workflows.</p>
+      </div>
+    </div>
+    <div class="quote-line">"The biggest difference is that Demi is built around your workflow."</div>
+  </section>
+
+  <section>
+    <div class="eyebrow">Topic 03</div>
+    <h2>Product features and use cases to demonstrate</h2>
+    <p>Show 3–5 practical examples. Strong demo ideas include Slack summaries, email drafting, calendar help, recurring workflows, and company knowledge lookup — examples that make Demi feel like a real work assistant rather than a generic AI wrapper.</p>
+    <ul class="points">
+      <li><strong>Slack summaries</strong> — "Summarize this thread and list key decisions and action items."</li>
+      <li><strong>Email drafting</strong> — "Draft a follow-up email to this lead based on our previous conversation."</li>
+      <li><strong>Calendar help</strong> — "Check my calendar and suggest three available 30-minute slots tomorrow."</li>
+      <li><strong>Workflow automation</strong> — daily Slack summaries, weekly investor updates, sales follow-up reminders, creator outreach tracking, meeting prep briefs</li>
+      <li><strong>Company knowledge</strong> — "Find the latest notes about this customer and summarize what I should know before the meeting."</li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="eyebrow">Comparison</div>
+    <h2>Claude Tag vs Demi AI</h2>
+    <p>Claude Tag is Anthropic's own Slack-native AI teammate — it joins a channel, builds memory over time, connects to tools and data, and can work proactively in ambient mode. It's the fair comparison for Demi, not a general-purpose chatbot, since both products live inside Slack and execute tasks rather than just answering questions. Frame this honestly: Claude Tag is a strong, well-resourced entrant, and the differentiation has to be specific, not "we're in Slack and they're not."</p>
+    <div class="compare">
+      <div class="compare-col">
+        <div class="compare-head">Claude Tag</div>
+        <p>One shared @Claude per channel, multiplayer by design. Builds memory across the channel, connects to tools and codebases, and can work ambiently and proactively. Currently Slack-only, beta-gated to Claude Enterprise and Team plans.</p>
+      </div>
+      <div class="compare-col">
+        <div class="compare-head">Demi AI</div>
+        <p>An assistant for individuals and teams inside Slack — Slack summaries, email drafts, calendar help, recurring workflows, and company knowledge lookup, connected to tools like Gmail, Calendar, and Drive.</p>
+      </div>
+    </div>
+    <div class="quote-line">"Claude Tag is Anthropic's own AI teammate inside Slack. Demi is built around the same idea — connect it to your tools, give it context, and let it execute — so this comparison is the real test."</div>
+    <p style="font-size:14.5px; color:var(--ink-faint); margin-top:14px;">Suggested title: "Claude Tag vs Demi AI: What's the Difference?" Be specific about plan gating, integration breadth, and setup — don't lean on "lives in Slack" as the differentiator, since Claude Tag does too. Do not say Demi completely replaces Claude Tag — position it as a distinct option, not a knockoff.</p>
+  </section>
+
+  <section>
+    <div class="eyebrow">Hooks</div>
+    <h2>Clickworthy hook ideas</h2>
+    <p>Open with one of these to make the review more clickable and clear.</p>
+    <div class="hooks">
+      <div class="hook"><span class="hook-n">Hook 01</span>"I tested an AI assistant that actually works inside Slack — and it's not just another chatbot."</div>
+      <div class="hook"><span class="hook-n">Hook 02</span>"Claude Tag is great, but does this AI tool get real work done across your apps better?"</div>
+      <div class="hook"><span class="hook-n">Hook 03</span>"What if your AI assistant could read Slack, draft emails, check your calendar, and manage follow-ups?"</div>
+      <div class="hook"><span class="hook-n">Hook 04</span>"I tried replacing my daily admin work with Demi AI. Here's what happened."</div>
+      <div class="hook"><span class="hook-n">Hook 05</span>"This AI tool turns Slack into a personal assistant for your entire workday."</div>
+      <div class="hook"><span class="hook-n">Hook 06</span>"Anthropic just launched an AI teammate for Slack. Here's how Demi AI compares."</div>
+      <div class="hook"><span class="hook-n">Hook 07</span>"If your team lives in Slack, this AI assistant could save you hours every week."</div>
+      <div class="hook"><span class="hook-n">Hook 08</span>"Claude Tag vs Demi AI: which one is better for actual work automation?"</div>
+    </div>
+  </section>
+
+  <section>
+    <div class="eyebrow">Structure</div>
+    <h2>Suggested video structure</h2>
+    <p>Start with a strong problem statement, explain Demi, show hands-on demos, compare it with Claude Tag, highlight best use cases, and end with a clear verdict and CTA.</p>
+    <div class="timeline">
+      <div class="timeline-bar">
+        <div class="tl-seg" style="width:5.5%; background:#1c1b1f;"></div>
+        <div class="tl-seg" style="width:11%; background:#4b3df0;"></div>
+        <div class="tl-seg" style="width:39%; background:#7a6ff5;"></div>
+        <div class="tl-seg" style="width:16.5%; background:#1f7a52;"></div>
+        <div class="tl-seg" style="width:16.5%; background:#c98a2e;"></div>
+        <div class="tl-seg" style="width:11%; background:#b3401f;"></div>
+      </div>
+      <div class="tl-rows">
+        <div class="tl-row">
+          <div class="tl-time">0:00–0:30</div>
+          <div class="tl-dot" style="background:#1c1b1f;"></div>
+          <div class="tl-label">Intro hook and problem statement</div>
+        </div>
+        <div class="tl-row">
+          <div class="tl-time">0:30–1:30</div>
+          <div class="tl-dot" style="background:#4b3df0;"></div>
+          <div class="tl-label">What Demi is and why it matters</div>
+        </div>
+        <div class="tl-row">
+          <div class="tl-time">1:30–5:00</div>
+          <div class="tl-dot" style="background:#7a6ff5;"></div>
+          <div class="tl-label">Hands-on demos — Slack summary, email draft, calendar, workflow, meeting prep</div>
+        </div>
+        <div class="tl-row">
+          <div class="tl-time">5:00–6:30</div>
+          <div class="tl-dot" style="background:#1f7a52;"></div>
+          <div class="tl-label">Claude Tag vs Demi comparison</div>
+        </div>
+        <div class="tl-row">
+          <div class="tl-time">6:30–8:00</div>
+          <div class="tl-dot" style="background:#c98a2e;"></div>
+          <div class="tl-label">Best use cases and ideal users</div>
+        </div>
+        <div class="tl-row">
+          <div class="tl-time">8:00–9:00</div>
+          <div class="tl-dot" style="background:#b3401f;"></div>
+          <div class="tl-label">Final verdict and CTA</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="eyebrow">Messaging</div>
+    <h2>Must-cover messages</h2>
+    <ul class="points">
+      <li>Demi is built for execution, not just chatting</li>
+      <li>Demi works inside Slack</li>
+      <li>Demi connects to real tools and approved context</li>
+      <li>Demi helps save time on summaries, emails, follow-ups, scheduling, and workflows</li>
+      <li>Demi complements tools like Claude Tag and ChatGPT</li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="eyebrow">Guardrails</div>
+    <h2>Things to avoid</h2>
+    <p>Keep the review enthusiastic but credible. Avoid overpromising or presenting Demi as a magic replacement for all AI tools.</p>
+    <div class="guardrails">
+      <div class="avoid"><span class="avoid-x">AVOID</span>"Demi replaces all AI tools."</div>
+      <div class="avoid"><span class="avoid-x">AVOID</span>"Demi is only for large enterprises."</div>
+      <div class="avoid"><span class="avoid-x">AVOID</span>"Demi is just another chatbot."</div>
+      <div class="avoid"><span class="avoid-x">AVOID</span>"Demi is only a Slack bot."</div>
+      <div class="avoid"><span class="avoid-x">AVOID</span>"Demi guarantees perfect automation."</div>
+      <div class="avoid"><span class="avoid-x">AVOID</span>"Demi can access everything without permissions."</div>
+    </div>
+  </section>
+
+  <section>
+    <div class="eyebrow">CTA &amp; Deliverables</div>
+    <h2>Suggested CTA and deliverables</h2>
+    <div class="cta-block">
+      <div class="cta-label">Primary CTA</div>
+      <p class="cta-text">"If your team works in Slack and you want an AI assistant that can help with real tasks across your tools, check out Demi AI."</p>
+      <div class="cta-label">Alternative CTA</div>
+      <p class="cta-text">"If you already use Claude or ChatGPT but want something more connected to your daily workflow, Demi is worth trying."</p>
+    </div>
+    <ul class="checklist">
+      <li><span class="check"></span>1 dedicated YouTube review video</li>
+      <li><span class="check"></span>Ideal length: 6–10 minutes</li>
+      <li><span class="check"></span>Mention Demi within the first 60 seconds</li>
+      <li><span class="check"></span>Include at least 3 hands-on demos</li>
+      <li><span class="check"></span>Include Claude Tag vs Demi comparison</li>
+      <li><span class="check"></span>Add Demi link in the video description</li>
+      <li><span class="check"></span>Optional: 1 short-form clip for Shorts, LinkedIn, or X/Twitter</li>
+    </ul>
+  </section>
+
+  <section style="margin-bottom:0;">
+    <div class="eyebrow">Creator Positioning</div>
+    <div class="positioning-quote">Demi is like having an AI <span>teammate</span> inside Slack that understands your work context and helps you actually get things done.</div>
+  </section>
+
+  <footer>
+    <span>Demi AI — Campaign Brief</span>
+    <span>Powered by Demi AI</span>
+  </footer>
+
+</div>
+</body>
+</html>
